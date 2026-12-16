@@ -1,0 +1,118 @@
+
+/* Full-page vintage floral background */
+
+.flower-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Floral corner decorations */
+
+.floral-corner {
+  position: absolute;
+  width: 170px;
+  height: 210px;
+  opacity: 0.48;
+}
+
+.floral-corner svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Four corners */
+
+.top-left {
+  top: 5px;
+  left: 5px;
+  transform: rotate(-10deg);
+}
+
+.top-right {
+  top: 5px;
+  right: 5px;
+  transform: scaleX(-1) rotate(-10deg);
+}
+
+.bottom-left {
+  bottom: 5px;
+  left: 5px;
+  transform: scaleY(-1) rotate(-10deg);
+}
+
+.bottom-right {
+  bottom: 5px;
+  right: 5px;
+  transform: scale(-1) rotate(-10deg);
+}
+
+/* Flower blooming animation */
+
+.bloom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flowerBloom 5s ease-in-out infinite;
+}
+
+.bloom-two {
+  animation-delay: 1s;
+}
+
+.bloom-three {
+  animation-delay: 2s;
+}
+
+@keyframes flowerBloom {
+  0%, 100% {
+    transform: scale(0.82);
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* Gentle movement of the branches */
+
+.floral-corner svg {
+  animation: branchSway 7s ease-in-out infinite;
+}
+
+.bottom-left svg {
+  animation-delay: 1s;
+}
+
+.top-right svg {
+  animation-delay: 2s;
+}
+
+.bottom-right svg {
+  animation-delay: 3s;
+}
+
+@keyframes branchSway {
+  0%, 100% {
+    rotate: -2deg;
+  }
+
+  50% {
+    rotate: 2deg;
+  }
+}
+
+/* Mobile design */
+
+@media (max-width: 600px) {
+  .floral-corner {
+    width: 110px;
+    height: 140px;
+    opacity: 0.4;
+  }
+}
